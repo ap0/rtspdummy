@@ -1,0 +1,50 @@
+# Minimal mediamtx config for local RTSP testing
+# Docs: https://github.com/bluenviron/mediamtx
+
+# RTSP server
+rtsp: yes
+rtspAddress: :7777
+rtpAddress: :7778
+rtcpAddress: :7779
+rtspTransports: [udp, tcp]
+
+# Disable other protocols we don't need
+rtmp: no
+hls: no
+webrtc: no
+srt: no
+
+# Logging
+logLevel: info
+
+# Paths
+paths:
+  all_others:
+  cam1:
+  cam2:
+
+# Authentication
+authMethod: internal
+authInternalUsers:
+  # Publisher user (used by our ffmpeg streams to push)
+  - user: publisher
+    pass: publisher
+    permissions:
+      - action: publish
+        path: ""
+      - action: read
+        path: ""
+
+  # Test user with credentials (Basic + Digest supported by mediamtx)
+  - user: admin
+    pass: baby123
+    permissions:
+      - action: read
+        path: ""
+
+  # Another test user
+  - user: viewer
+    pass: view
+    permissions:
+      - action: read
+        path: ""

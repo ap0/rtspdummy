@@ -1,0 +1,9 @@
+services:
+  rtspdummy:
+    build: .
+    image: rtspdummy:latest
+    ports:
+      - "7777:7777"
+      - "7778:7778/udp"
+      - "7779:7779/udp"
+    restart: unless-stopped
